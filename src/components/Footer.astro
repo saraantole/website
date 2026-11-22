@@ -16,11 +16,13 @@ const today = new Date();
   </div>
 </footer>
 <style>
+  /* The page ends in the evening: night blue, blush text. No sky, no stars. */
   .footer {
     width: 100%;
-    background: var(--color-background);
-    border-top: 1px solid var(--color-tertiary);
-    padding: 0;
+    background: var(--color-night);
+    padding: 2.5rem 0 1.5rem;
+    --color-text: #F6E4EB;
+    --color-primary: #F6E4EB;
   }
 
   .content-wrapper {
@@ -44,10 +46,12 @@ const today = new Date();
 
   .footer-links a,
   .footer-links p {
-    font-size: 0.875rem;
-    font-weight: 700;
-    color: var(--color-text);
-    letter-spacing: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: rgba(246, 228, 235, 0.7);
+    letter-spacing: 0.22em;
     margin: 0;
     padding-left: 5px;
     text-decoration: none;
@@ -55,7 +59,7 @@ const today = new Date();
   }
 
   .footer-links a:hover {
-    color: var(--color-primary);
+    color: #F6E4EB;
   }
 
   /* Responsive design */
@@ -70,6 +74,7 @@ const today = new Date();
     .footer-links a,
     .footer-links p {
       font-size: 9px;
+      letter-spacing: 0.16em;
     }
   }
 </style>

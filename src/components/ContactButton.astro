@@ -1,59 +1,52 @@
 <a href="/contact" class="contact-link">
-  <h3>CONTACT</h3>
+  <h3 class="label">CONTACT</h3>
   <h4>Say hello</h4>
 </a>
 
 <style>
   .contact-link {
-    color: var(--color-text);
+    color: var(--color-primary);
     background-color: var(--color-background);
     text-align: center;
     width: 100%;
-    transition: 0.3s ease-out;
     padding: 0 2rem;
-    margin: 200px 0;
+    margin: 180px 0 200px;
     text-decoration: none;
     display: block;
     position: relative;
   }
 
+  /* A small mono eyebrow; the tracking opens up on hover. */
   .contact-link h3 {
-    font-weight: 400;
-    /* inherit so .contact-link:hover can animate the tracking */
-    letter-spacing: inherit;
-    font-size: 120px;
     margin: 0;
+    transition: letter-spacing 0.5s ease-out;
   }
 
   .contact-link h4 {
-    font-size: 24px;
-    margin: 0;
-    margin-top: 40px;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(56px, 8vw, 112px);
+    line-height: 1;
+    margin: 24px 0 0;
+    transition: color 0.4s ease-out;
   }
 
-  .contact-link:hover {
-    letter-spacing: 30px;
-    transition: 0.4s ease-out;
+  .contact-link:hover h3 {
+    letter-spacing: 0.6em;
+  }
+
+  .contact-link:hover h4 {
+    color: var(--color-accent);
   }
 
   @media (max-width: 768px) {
     .contact-link {
-      margin: 120px 0;
+      margin: 110px 0 130px;
     }
 
-    .contact-link h3 {
-      font-size: 46px;
-      margin-bottom: 0;
-    }
-
-    .contact-link h4 {
-      font-size: 18px;
-      margin: 5px;
-    }
-
-    .contact-link:hover {
-      letter-spacing: normal;
-      transition: none;
+    .contact-link:hover h3 {
+      letter-spacing: 0.28em;
     }
   }
 </style>

@@ -1,19 +1,26 @@
 /* ============================================
    CSS Custom Properties (Theme Variables)
    ============================================ */
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Instrument+Serif:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
 :root {
   /* Fonts */
   --font-primary: 'Manrope', sans-serif, -apple-system;
   /* Display face — headlines only. Body, UI and long-form stay on Manrope. */
   --font-display: 'Instrument Serif', Georgia, serif;
+  /* Small labels only: dates, section numbers, the footer signature. */
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
-  /* Colors - Light Theme (default) */
-  --color-text: #000000; /*#0D6E75*/
-  --color-primary: #111827;
-  --color-tertiary: #ECECEC;
-  --color-background: #F5F7FA;
+  /* Colors — Twilight palette, Blush look (visual system v2.0, 2026-11-21).
+     The heroes keep their original black-and-white colours: see .hero below. */
+  --color-text: #1E1A33;       /* ink-900 */
+  --color-primary: #0E1A2E;    /* night-900: headings, buttons */
+  --color-tertiary: #E6D3DC;   /* hairlines on blush */
+  --color-background: #F6E4EB; /* blush-50 */
+  --color-muted: #5A4A66;      /* plum-500 */
+  --color-accent: #A3326F;     /* magenta-700, one element per page */
+  --color-surface: #FBF3F6;    /* cards, a step lighter than the blush */
+  --color-night: #0E1A2E;      /* the footer: the page ends in the evening */
 
   /* Breakpoints (for reference in media queries) */
   --breakpoint-xs: 480px;
@@ -57,6 +64,28 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-background);
+}
+
+/* The small mono label: section numbers, dates, the "contact" eyebrow. */
+.label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* The photo heroes stay exactly as they were (Sara, 2026-11-21). */
+.hero {
+  --color-text: #000000;
+  --color-tertiary: #ECECEC;
+  --color-background: #F5F7FA;
 }
 
 body.blur {
@@ -179,16 +208,15 @@ hr {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #000000;
+  background: var(--color-primary);
   border-radius: 15px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #666666;
+  background: var(--color-muted);
 }
 
 ::-webkit-scrollbar-track {
-  background: #F8F8F8;
+  background: var(--color-background);
   border-radius: 15px;
-  box-shadow: inset 7px 10px 12px #f0f0f0;
 }

@@ -1,7 +1,7 @@
 <section class="about-intro">
   <h3 class="subtitle">
     I help businesses get measurable results from AI, and keep the judgment
-    and the craft that make their work theirs.
+    and <em>the craft</em> that make their work theirs.
   </h3>
 
   <div class="about-link-container">
@@ -12,44 +12,62 @@
 <style>
   .about-intro {
     width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
     background: var(--color-background);
-    padding: 4rem 2rem;
+    padding: 9rem 6vw 6rem;
   }
 
+  /* Reads like the first line of a letter: serif, left, short lines. */
   .subtitle {
-    font-family: var(--font-primary);
-    font-size: clamp(18px, 3vw, 28px);
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-size: clamp(30px, 3.8vw, 54px);
+    line-height: 1.15;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    max-width: 22ch;
     margin: 0;
-    color: var(--color-text);
+    color: var(--color-primary);
+  }
+
+  .subtitle em {
+    font-style: italic;
   }
 
   .about-link-container {
     display: flex;
-    justify-content: flex-end;
+    justify-content: flex-start;
+    margin-top: 3rem;
   }
 
   .about-link {
-    color: var(--color-text);
+    color: var(--color-accent);
     text-decoration: none;
     font-family: var(--font-primary);
-    font-size: 20px;
-    font-weight: 500;
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
     position: relative;
-    padding: 0.5rem 1rem;
+    padding: 0.4rem 0;
   }
 
   .about-link::before {
-    transition: 200ms ease-out;
-    height: 2px;
+    transition: 300ms ease-out;
+    height: 1px;
     content: "";
     position: absolute;
-    background-color: var(--color-text);
+    background-color: var(--color-accent);
     width: 0%;
     bottom: 0;
   }
 
   .about-link:hover::before {
     width: 100%;
+  }
+
+  @media (max-width: 768px) {
+    .about-intro {
+      padding: 5rem 24px 3rem;
+    }
   }
 </style>
