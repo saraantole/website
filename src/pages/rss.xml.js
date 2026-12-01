@@ -1,16 +1,9 @@
-import { getCollection } from 'astro:content';
-import rss from '@astrojs/rss';
-import { SITE_DESCRIPTION, SITE_TITLE } from "../config";
+import { SUBSTACK_RSS_FEED } from "../config";
 
-export async function GET(context) {
-	const posts = await getCollection('blog');
-	return rss({
-		title: SITE_TITLE,
-		description: SITE_DESCRIPTION,
-		site: context.site,
-		items: posts.map((post) => ({
-			...post.data,
-			link: `/blog/${post.id}/`,
-		})),
-	});
+// The posts live on Substack, so the feed does too. Readers that subscribed to
+// /rss.xml are sent there for good.
+export const prerender = false;
+
+export function GET() {
+	return Response.redirect(SUBSTACK_RSS_FEED, 301);
 }
